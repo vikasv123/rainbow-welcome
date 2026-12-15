@@ -23,9 +23,11 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
+
     background:
         radial-gradient(circle at top left, #ffe0f0, transparent 45%),
         linear-gradient(135deg, #b8eaff, #f9c8e7, #fff0bd, #c9f7d5);
+
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
@@ -48,6 +50,7 @@ body {
         opacity: 0;
         transform: scale(0.7);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -92,15 +95,43 @@ body {
     display: inline-block;
     padding: 14px 30px;
     border-radius: 50px;
+
     background: linear-gradient(90deg, #ff599d, #ffb347, #8c68ec);
+
     color: white;
     font-weight: 900;
     font-size: clamp(20px, 4vw, 34px);
     box-shadow: 0 8px 25px #a34a8b55;
 }
 
+/* ANANT THEME INTRO */
+
+.theme-name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 18px auto 10px;
+}
+
+.theme-name span {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 6vw, 45px);
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #a34b91;
+    text-shadow: 1px 2px 5px #ffffff;
+}
+
+.theme-name small {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #694c91;
+    font-style: italic;
+    margin-top: 5px;
+}
+
 .intro-message {
-    margin-top: 20px;
+    margin-top: 15px;
     color: #56316e;
     font-size: clamp(16px, 3vw, 22px);
     font-weight: bold;
@@ -110,6 +141,32 @@ body {
     margin-top: 14px;
     color: #793f9a;
     font-weight: bold;
+}
+
+/* LOGO */
+
+.logo-frame {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 12px;
+
+    background: white;
+    border: 4px solid #ff9fc9;
+    border-radius: 50%;
+    padding: 7px;
+
+    box-shadow: 0 5px 18px #a44a8a35;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 /* BALLOONS */
@@ -125,10 +182,14 @@ body {
 .balloon {
     position: absolute;
     bottom: -180px;
+
     border-radius: 50% 50% 45% 45%;
-    box-shadow: inset -8px -8px 15px #00000020,
-                inset 6px 6px 12px #ffffff80,
-                0 5px 15px #00000015;
+
+    box-shadow:
+        inset -8px -8px 15px #00000020,
+        inset 6px 6px 12px #ffffff80,
+        0 5px 15px #00000015;
+
     animation: balloonFly linear forwards;
     will-change: transform;
 }
@@ -205,23 +266,70 @@ body {
     }
 }
 
+/* SPARKLES */
+
+#sparkleContainer,
+#cardSparkleContainer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle {
+    position: absolute;
+    color: white;
+    text-shadow:
+        0 0 8px #f8b93c,
+        0 0 15px #ffffff;
+
+    animation:
+        sparkleGlow 2s ease-in-out infinite alternate,
+        sparkleFloat 5s ease-in-out infinite;
+}
+
+@keyframes sparkleGlow {
+    from {
+        opacity: 0.2;
+        transform: scale(0.5) rotate(0deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3) rotate(90deg);
+    }
+}
+
+@keyframes sparkleFloat {
+    50% {
+        translate: 0 -15px;
+    }
+}
+
 /* WELCOME CARD */
 
 #welcomeCard {
     position: relative;
     display: none;
+
     width: min(90%, 680px);
     margin: 45px auto;
     padding: 30px 35px;
+
     text-align: center;
     overflow: hidden;
+
     border-radius: 32px;
     border: 5px solid white;
+
     background:
         radial-gradient(circle at top left, #fff0b8, transparent 35%),
         radial-gradient(circle at bottom right, #ffd5ec, transparent 40%),
         linear-gradient(145deg, #fff9e9, #f4eaff, #e5faff);
+
     box-shadow: 0 20px 55px #623d9950;
+
     animation: cardAppear 1.3s ease forwards;
 }
 
@@ -234,17 +342,22 @@ body {
         opacity: 0;
         transform: translateY(60px) scale(0.85);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
     }
 }
 
+/* TOP RIBBON */
+
 .top-ribbon {
     display: inline-block;
     padding: 9px 20px;
     border-radius: 30px;
+
     background: linear-gradient(90deg, #ff78aa, #ffa64d, #a17cf4);
+
     color: white;
     font-size: 12px;
     font-weight: bold;
@@ -252,26 +365,7 @@ body {
     margin-bottom: 18px;
 }
 
-.logo-frame {
-    width: 115px;
-    height: 115px;
-    margin: 0 auto 12px;
-    background: white;
-    border: 4px solid #ff9fc9;
-    border-radius: 50%;
-    padding: 7px;
-    box-shadow: 0 5px 18px #a44a8a35;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.logo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
+/* SCHOOL NAME */
 
 .school-name {
     color: #e64c91;
@@ -287,6 +381,42 @@ body {
     margin-top: 5px;
     font-size: 14px;
 }
+
+/* ANANT CARD THEME */
+
+.annual-theme {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: fit-content;
+    margin: 18px auto;
+    padding: 12px 25px;
+
+    border-top: 2px solid #e7ad48;
+    border-bottom: 2px solid #e7ad48;
+    border-radius: 12px;
+
+    background: linear-gradient(90deg, #fff0d8, #fce5f3, #e9efff);
+}
+
+.annual-theme span {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #a34b91;
+}
+
+.annual-theme small {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #694c91;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* RAINBOW LINE */
 
 .rainbow-line {
     display: flex;
@@ -309,6 +439,8 @@ body {
 .rainbow-line span:nth-child(6) { background: #7473e8; }
 .rainbow-line span:nth-child(7) { background: #c16cda; }
 
+/* WELCOME MESSAGE */
+
 .dear-parents {
     color: #7950a5;
     font-size: 21px;
@@ -319,6 +451,7 @@ body {
 .welcome-heading {
     font-size: clamp(30px, 5vw, 43px);
     margin: 8px 0;
+
     background: linear-gradient(90deg, #ed5795, #9861dc, #328fd2);
     background-clip: text;
     -webkit-background-clip: text;
@@ -335,8 +468,11 @@ body {
     margin: 22px 0;
     padding: 20px;
     border-radius: 20px;
+
     background: linear-gradient(135deg, #ffe1ed, #e9e0ff, #dff7ff);
+
     border: 2px dashed #d99acb;
+
     color: #5c4771;
     font-size: 16px;
     line-height: 1.8;
@@ -359,17 +495,27 @@ body {
     margin: 15px 0;
 }
 
+/* BUTTON */
+
 #celebrateBtn {
+    position: relative;
+    z-index: 6;
+
     border: none;
     outline: none;
+
     padding: 15px 30px;
     border-radius: 50px;
+
     color: white;
     background: linear-gradient(90deg, #ff5897, #ff9b50, #9c64e8);
+
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
+
     box-shadow: 0 8px 20px #d35c9b50;
+
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -378,10 +524,16 @@ body {
     box-shadow: 0 10px 25px #d35c9b80;
 }
 
+/* THANK YOU */
+
 #thanksMessage {
     display: none;
+    position: relative;
+    z-index: 6;
+
     margin-top: 22px;
     color: #d84991;
+
     animation: introAppear 0.8s ease;
 }
 
@@ -394,11 +546,14 @@ body {
     color: #7650a3;
 }
 
+/* HEART ANIMATION */
+
 #heartContainer {
     position: absolute;
     inset: 0;
     pointer-events: none;
     overflow: hidden;
+    z-index: 3;
 }
 
 .floating-heart {
@@ -415,6 +570,18 @@ body {
     }
 }
 
+/* EXTRA CARD CONFETTI */
+
+#cardConfettiContainer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* CARD DECORATIONS */
+
 .card-decoration {
     position: absolute;
     color: #f5a2c8;
@@ -427,10 +594,17 @@ body {
 .decoration-three { bottom: 170px; left: 20px; }
 .decoration-four { bottom: 80px; right: 20px; }
 
+/* FOOTER */
+
 .card-footer {
+    position: relative;
+    z-index: 6;
+
     margin-top: 25px;
     padding-top: 18px;
+
     border-top: 2px dashed #e7acd0;
+
     color: #9a6aa9;
     font-size: 12px;
     letter-spacing: 1px;
@@ -477,5 +651,30 @@ body {
     .logo-frame {
         width: 100px;
         height: 100px;
+    }
+
+    .annual-theme span {
+        font-size: 29px;
+    }
+
+    .annual-theme small {
+        font-size: 10px;
+    }
+
+    .theme-name small {
+        font-size: 11px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
     }
 }
