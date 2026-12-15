@@ -1,175 +1,202 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Rainbow World School - A Warm Welcome</title>
-
+    <title>Welcome | Rainbow World School</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Theme and sparkle styling -->
+    <style>
+        .annual-theme {
+            display: inline-block;
+            margin: 14px auto;
+            padding: 10px 22px;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #8b329e, #e64c91, #e99a38);
+            color: white;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            box-shadow: 0 5px 18px #8b329e40;
+            text-shadow: 1px 2px 3px #00000030;
+        }
+
+        .annual-theme span {
+            display: block;
+            font-size: 0.75em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .sparkle {
+            position: absolute;
+            top: -25px;
+            pointer-events: none;
+            z-index: 5;
+            animation: sparkleFall linear forwards;
+        }
+
+        @keyframes sparkleFall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+                transform: translateY(15vh) rotate(90deg) scale(1);
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.4);
+                opacity: 0;
+            }
+        }
+
+        #celebrationEffectContainer {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        #welcomeCard > *:not(#celebrationEffectContainer) {
+            position: relative;
+            z-index: 3;
+        }
+    </style>
 </head>
 
 <body>
 
-    <!-- INTRO BALLOON SCREEN -->
-
+    <!-- BALLOON INTRO SCREEN -->
     <section id="balloonScreen">
-
-        <div id="balloonContainer"></div>
-        <div id="confettiContainer"></div>
-        <div id="sparkleContainer"></div>
 
         <div class="intro-content">
 
-            <img src="logo.jpg" alt="Rainbow World School Logo" class="school-logo">
-
-            <h1>RAINBOW WORLD SCHOOL</h1>
-
-            <h3>BARI BHAWARNA</h3>
-
-            <div class="rainbow-line">
-                🌈
+            <div class="logo-frame">
+                <img src="logo.jpg"
+                     alt="Rainbow World School Logo"
+                     onerror="this.style.display='none'">
             </div>
 
-            <h2 class="special-text">
-                YOU ARE SPECIAL TO US
-            </h2>
+            <h1>RAINBOW WORLD SCHOOL</h1>
+            <h2>BARI BHAWARNA</h2>
 
-            <h2 class="grand-welcome">
+            <div class="annual-theme">
+                ANANT
+                <span>INFINITE DREAMS & EXCELLENCE</span>
+            </div>
+
+            <div class="rainbow">🌈</div>
+
+            <p class="intro-small">YOU ARE SPECIAL TO US</p>
+
+            <div class="grand-welcome">
                 A GRAND WELCOME!
-            </h2>
-
-            <!-- ANNUAL FUNCTION THEME -->
-
-            <div class="theme-name">
-                <span>ANANT</span>
-                <small>Infinite Dreams &amp; Excellence</small>
             </div>
 
             <p class="intro-message">
-                Dear Parents, your presence makes our celebration
-                more meaningful. We are delighted to welcome you!
+                Dear Parents, This Celebration Is For You! 💖
+            </p>
+
+            <p class="intro-footer">
+                🎈 Let's Make Beautiful Memories Together! 🎈
             </p>
 
         </div>
+
+        <div id="balloonContainer"></div>
+        <div id="confettiContainer"></div>
 
     </section>
 
 
     <!-- MAIN WELCOME CARD -->
+    <main id="welcomeCard">
 
-    <section id="welcomeCard">
+        <div id="celebrationEffectContainer"></div>
 
-        <!-- Celebration containers -->
+        <div class="card-decoration decoration-one">✦</div>
+        <div class="card-decoration decoration-two">♡</div>
+        <div class="card-decoration decoration-three">✿</div>
+        <div class="card-decoration decoration-four">✦</div>
 
-        <div id="cardSparkleContainer"></div>
-        <div id="cardConfettiContainer"></div>
-
-        <div class="card-content">
-
-            <!-- Decorative top -->
-
-            <div class="top-decoration">
-                ✨ 🌸 ✨
-            </div>
-
-            <!-- School Logo -->
-
-            <img src="logo.jpg"
-                 alt="Rainbow World School Logo"
-                 class="card-logo">
-
-            <!-- School Name -->
-
-            <h1 class="school-name">
-                RAINBOW WORLD SCHOOL
-            </h1>
-
-            <h3 class="school-location">
-                BARI BHAWARNA
-            </h3>
-
-            <!-- Annual Function Theme -->
-
-            <div class="annual-theme">
-                <span>ANANT</span>
-                <small>Infinite Dreams &amp; Excellence</small>
-            </div>
-
-            <div class="rainbow-divider">
-                🌈
-            </div>
-
-            <!-- Welcome Message -->
-
-            <p class="dear-parents">
-                Dear Parents
-            </p>
-
-            <h2 class="welcome-heading">
-                A Warm Welcome!
-            </h2>
-
-            <div class="message-box">
-
-                <p>
-                    We are delighted to have you with us.
-                    Your presence makes this occasion even
-                    more special and memorable.
-                </p>
-
-                <p>
-                    Thank you for being an important part
-                    of the Rainbow World School family.
-                </p>
-
-            </div>
-
-            <!-- Thank You Message -->
-
-            <div class="heart-message">
-                YOU ARE AN IMPORTANT PART OF OUR FAMILY
-            </div>
-
-            <!-- Flowers -->
-
-            <div class="flower-decoration">
-                🌸 🌼 🌷 🌼 🌸
-            </div>
-
-            <!-- Celebrate Button -->
-
-            <button id="celebrateBtn">
-                Celebrate With Us! ✨
-            </button>
-
-            <!-- After Button Click -->
-
-            <div id="thanksMessage">
-                <h2>Thank You!</h2>
-                <p>
-                    Your presence makes our celebration special.
-                </p>
-                <p>
-                    With love, Rainbow World School Family ❤️
-                </p>
-            </div>
-
-            <!-- Footer -->
-
-            <div class="card-footer">
-                <p>With Warm Regards</p>
-                <h3>RAINBOW WORLD SCHOOL FAMILY</h3>
-            </div>
-
+        <div class="top-ribbon">
+            ✨ A SPECIAL DAY TO CELEBRATE ✨
         </div>
 
-    </section>
+        <div class="logo-frame">
+            <img src="logo.jpg"
+                 alt="Rainbow World School Logo"
+                 onerror="this.style.display='none'">
+        </div>
 
+        <h1 class="school-name">RAINBOW WORLD SCHOOL</h1>
+        <p class="school-location">BARI BHAWARNA</p>
 
-    <!-- JAVASCRIPT -->
+        <div class="annual-theme">
+            ANANT
+            <span>INFINITE DREAMS & EXCELLENCE</span>
+        </div>
+
+        <div class="rainbow-line">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <p class="dear-parents">Dear Parents,</p>
+
+        <h2 class="welcome-heading">
+            A Warm Welcome!
+        </h2>
+
+        <p class="welcome-subtitle">
+            Your presence makes this celebration even more special.
+        </p>
+
+        <div class="message-box">
+            <p>
+                Thank you for being an important part of our school family
+                and for always encouraging your children to learn, grow
+                and shine.
+            </p>
+
+            <p>
+                Let's celebrate their achievements and create beautiful
+                memories together!
+            </p>
+        </div>
+
+        <div class="heart-message">
+            You are not just our guests,<br>
+            you are a part of our family! ❤️
+        </div>
+
+        <div class="card-flowers">
+            🌸 🌼 🌺 🌷 🌸
+        </div>
+
+        <button id="celebrateBtn">
+            Celebrate With Us! 🎉
+        </button>
+
+        <div id="thanksMessage">
+            <h2>Thank You for Joining Us! 💐</h2>
+            <p>Your presence means the world to us! ❤️</p>
+        </div>
+
+        <div class="card-footer">
+            WITH LOVE AND WARM REGARDS<br>
+            <strong>RAINBOW WORLD SCHOOL FAMILY</strong>
+        </div>
+
+    </main>
 
     <script src="script.js"></script>
 
