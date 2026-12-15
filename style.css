@@ -1,8 +1,14 @@
 
+/* ===== BASIC SETTINGS ===== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
 }
 
 body {
@@ -12,20 +18,27 @@ body {
     overflow-x: hidden;
 }
 
-/* INTRO SCREEN */
+
+/* ===== INTRO SCREEN ===== */
 
 #balloonScreen {
     position: fixed;
     inset: 0;
     z-index: 10;
+    width: 100%;
+    min-height: 100vh;
     overflow: hidden;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     text-align: center;
+
     background:
         radial-gradient(circle at top left, #ffe0f0, transparent 45%),
         linear-gradient(135deg, #b8eaff, #f9c8e7, #fff0bd, #c9f7d5);
+
     transition: opacity 1.5s ease, visibility 1.5s ease;
 }
 
@@ -35,11 +48,21 @@ body {
     pointer-events: none;
 }
 
+
+/* INTRO CONTENT */
+
 .intro-content {
     position: relative;
     z-index: 3;
+
     width: 95%;
+    max-width: 900px;
+
+    margin: 0 auto;
     padding: 20px;
+
+    text-align: center;
+
     animation: introAppear 1.5s ease;
 }
 
@@ -48,19 +71,47 @@ body {
         opacity: 0;
         transform: scale(0.7);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
 
-.intro-small {
-    color: #8b329e;
-    font-weight: bold;
-    letter-spacing: 4px;
-    font-size: 14px;
-    margin-bottom: 15px;
+
+/* INTRO LOGO */
+
+.logo-frame {
+    width: 115px;
+    height: 115px;
+
+    margin: 0 auto 12px;
+
+    background: white;
+    border: 4px solid #ff9fc9;
+    border-radius: 50%;
+
+    padding: 7px;
+
+    box-shadow: 0 5px 18px #a44a8a35;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    flex-shrink: 0;
 }
+
+.logo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* INTRO SCHOOL NAME */
 
 .intro-content h1 {
     font-size: clamp(27px, 6vw, 55px);
@@ -76,6 +127,47 @@ body {
     margin-top: 8px;
 }
 
+
+/* ANNUAL FUNCTION THEME */
+
+.annual-theme {
+    display: inline-block;
+
+    position: relative;
+    z-index: 4;
+
+    margin: 14px auto;
+    padding: 10px 22px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        100deg,
+        #8b329e,
+        #e64c91,
+        #e99a38
+    );
+
+    color: white;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+
+    box-shadow: 0 5px 18px #8b329e40;
+    text-shadow: 1px 2px 3px #00000030;
+}
+
+.annual-theme span {
+    display: block;
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+
+
+/* INTRO RAINBOW */
+
 .rainbow {
     font-size: 65px;
     margin: 15px 0;
@@ -88,14 +180,37 @@ body {
     }
 }
 
+
+/* INTRO TEXT */
+
+.intro-small {
+    color: #8b329e;
+    font-weight: bold;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+
+/* GRAND WELCOME */
+
 .grand-welcome {
     display: inline-block;
+
     padding: 14px 30px;
     border-radius: 50px;
-    background: linear-gradient(90deg, #ff599d, #ffb347, #8c68ec);
+
+    background: linear-gradient(
+        90deg,
+        #ff599d,
+        #ffb347,
+        #8c68ec
+    );
+
     color: white;
     font-weight: 900;
     font-size: clamp(20px, 4vw, 34px);
+
     box-shadow: 0 8px 25px #a34a8b55;
 }
 
@@ -113,56 +228,7 @@ body {
 }
 
 
-/* ANNUAL FUNCTION THEME */
-
-.annual-theme {
-    display: inline-block;
-    margin: 14px auto;
-    padding: 10px 22px;
-    border-radius: 12px;
-    background: linear-gradient(100deg, #8b329e, #e64c91, #e99a38);
-    color: white;
-    font-weight: 900;
-    letter-spacing: 1.5px;
-    box-shadow: 0 5px 18px #8b329e40;
-    text-shadow: 1px 2px 3px #00000030;
-    line-height: 1.4;
-}
-
-.annual-theme span {
-    display: block;
-    font-size: 0.75em;
-    font-weight: 600;
-    letter-spacing: 2px;
-    margin-top: 4px;
-}
-
-
-/* LOGO */
-
-.logo-frame {
-    width: 115px;
-    height: 115px;
-    margin: 0 auto 12px;
-    background: white;
-    border: 4px solid #ff9fc9;
-    border-radius: 50%;
-    padding: 7px;
-    box-shadow: 0 5px 18px #a44a8a35;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.logo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-
-/* BALLOONS */
+/* ===== BALLOONS ===== */
 
 #balloonContainer {
     position: absolute;
@@ -175,37 +241,47 @@ body {
 .balloon {
     position: absolute;
     bottom: -180px;
+
     border-radius: 50% 50% 45% 45%;
+
     box-shadow:
         inset -8px -8px 15px #00000020,
         inset 6px 6px 12px #ffffff80,
         0 5px 15px #00000015;
+
     animation: balloonFly linear forwards;
     will-change: transform;
 }
 
 .balloon::before {
     content: "";
+
     position: absolute;
     width: 12%;
     height: 12%;
+
     bottom: -5px;
     left: 44%;
+
     background: inherit;
     transform: rotate(45deg);
 }
 
 .balloon::after {
     content: "";
+
     position: absolute;
     width: 1.5px;
     height: 75px;
+
     background: #66666670;
+
     top: 100%;
     left: 50%;
 }
 
 @keyframes balloonFly {
+
     0% {
         transform: translate3d(0, 0, 0) rotate(-12deg);
         opacity: 0;
@@ -234,12 +310,14 @@ body {
 }
 
 
-/* CONFETTI */
+/* ===== CONFETTI ===== */
 
 #confettiContainer {
     position: absolute;
     inset: 0;
-    z-index: 4;
+
+    z-index: 2;
+
     overflow: hidden;
     pointer-events: none;
 }
@@ -247,6 +325,7 @@ body {
 .confetti {
     position: absolute;
     top: -20px;
+
     animation: confettiFall linear forwards;
 }
 
@@ -258,17 +337,20 @@ body {
 }
 
 
-/* SPARKLES */
+/* ===== SPARKLES ===== */
 
 .sparkle {
     position: absolute;
     top: -25px;
+
     pointer-events: none;
     z-index: 5;
+
     animation: sparkleFall linear forwards;
 }
 
 @keyframes sparkleFall {
+
     0% {
         transform: translateY(0) rotate(0deg) scale(0.5);
         opacity: 0;
@@ -286,31 +368,41 @@ body {
 }
 
 
-/* WELCOME CARD */
+/* ===== MAIN WELCOME CARD ===== */
 
 #welcomeCard {
-    position: relative;
     display: none;
+
+    position: relative;
+
     width: min(90%, 680px);
+    max-width: 680px;
+
     margin: 45px auto;
     padding: 30px 35px;
+
     text-align: center;
+
     overflow: hidden;
+
     border-radius: 32px;
     border: 5px solid white;
+
     background:
         radial-gradient(circle at top left, #fff0b8, transparent 35%),
         radial-gradient(circle at bottom right, #ffd5ec, transparent 40%),
         linear-gradient(145deg, #fff9e9, #f4eaff, #e5faff);
+
     box-shadow: 0 20px 55px #623d9950;
-    animation: cardAppear 1.3s ease forwards;
 }
 
 #welcomeCard.show {
     display: block;
+    animation: cardAppear 1.3s ease forwards;
 }
 
 @keyframes cardAppear {
+
     from {
         opacity: 0;
         transform: translateY(60px) scale(0.85);
@@ -323,31 +415,48 @@ body {
 }
 
 
-/* CELEBRATION EFFECTS INSIDE CARD */
+/* MAIN CARD LOGO */
+
+#welcomeCard > .logo-frame {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 12px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* CARD CELEBRATION EFFECT LAYER */
 
 #celebrationEffectContainer {
     position: absolute;
     inset: 0;
+
     overflow: hidden;
     pointer-events: none;
+
     z-index: 1;
 }
 
-/* Keep the card content above confetti */
 
-.top-ribbon,
-.school-name,
-.school-location,
-.rainbow-line,
-.dear-parents,
-.welcome-heading,
-.welcome-subtitle,
-.message-box,
-.heart-message,
-.card-flowers,
-#celebrateBtn,
-#thanksMessage,
-.card-footer {
+/* CARD CONTENT ABOVE EFFECTS */
+
+#welcomeCard > .top-ribbon,
+#welcomeCard > .logo-frame,
+#welcomeCard > .school-name,
+#welcomeCard > .school-location,
+#welcomeCard > .annual-theme,
+#welcomeCard > .rainbow-line,
+#welcomeCard > .dear-parents,
+#welcomeCard > .welcome-heading,
+#welcomeCard > .welcome-subtitle,
+#welcomeCard > .message-box,
+#welcomeCard > .heart-message,
+#welcomeCard > .card-flowers,
+#welcomeCard > #celebrateBtn,
+#welcomeCard > #thanksMessage,
+#welcomeCard > .card-footer {
     position: relative;
     z-index: 2;
 }
@@ -357,13 +466,22 @@ body {
 
 .top-ribbon {
     display: inline-block;
+
     padding: 9px 20px;
     border-radius: 30px;
-    background: linear-gradient(90deg, #ff78aa, #ffa64d, #a17cf4);
+
+    background: linear-gradient(
+        90deg,
+        #ff78aa,
+        #ffa64d,
+        #a17cf4
+    );
+
     color: white;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
+
     margin-bottom: 18px;
 }
 
@@ -442,7 +560,14 @@ body {
 .welcome-heading {
     font-size: clamp(30px, 5vw, 43px);
     margin: 8px 0;
-    background: linear-gradient(90deg, #ed5795, #9861dc, #328fd2);
+
+    background: linear-gradient(
+        90deg,
+        #ed5795,
+        #9861dc,
+        #328fd2
+    );
+
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -458,11 +583,21 @@ body {
 /* MESSAGE BOX */
 
 .message-box {
-    margin: 22px 0;
+    width: 100%;
+    margin: 22px auto;
     padding: 20px;
+
     border-radius: 20px;
-    background: linear-gradient(135deg, #ffe1ed, #e9e0ff, #dff7ff);
+
+    background: linear-gradient(
+        135deg,
+        #ffe1ed,
+        #e9e0ff,
+        #dff7ff
+    );
+
     border: 2px dashed #d99acb;
+
     color: #5c4771;
     font-size: 16px;
     line-height: 1.8;
@@ -494,14 +629,26 @@ body {
 #celebrateBtn {
     border: none;
     outline: none;
+
     padding: 15px 30px;
     border-radius: 50px;
+
     color: white;
-    background: linear-gradient(90deg, #ff5897, #ff9b50, #9c64e8);
+
+    background: linear-gradient(
+        90deg,
+        #ff5897,
+        #ff9b50,
+        #9c64e8
+    );
+
     font-size: 17px;
     font-weight: bold;
+
     cursor: pointer;
+
     box-shadow: 0 8px 20px #d35c9b50;
+
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
@@ -516,7 +663,9 @@ body {
 #thanksMessage {
     display: none;
     margin-top: 22px;
+
     color: #d84991;
+
     animation: introAppear 0.8s ease;
 }
 
@@ -530,36 +679,14 @@ body {
 }
 
 
-/* OLD HEART ANIMATION STYLING */
-
-#heartContainer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.floating-heart {
-    position: absolute;
-    bottom: 0;
-    font-size: 25px;
-    animation: heartFly 3s ease-out forwards;
-}
-
-@keyframes heartFly {
-    to {
-        transform: translateY(-450px) rotate(30deg) scale(1.8);
-        opacity: 0;
-    }
-}
-
-
 /* CARD DECORATIONS */
 
 .card-decoration {
     position: absolute;
+
     color: #f5a2c8;
     font-size: 35px;
+
     pointer-events: none;
     z-index: 3;
 }
@@ -591,7 +718,9 @@ body {
 .card-footer {
     margin-top: 25px;
     padding-top: 18px;
+
     border-top: 2px dashed #e7acd0;
+
     color: #9a6aa9;
     font-size: 12px;
     letter-spacing: 1px;
@@ -604,7 +733,7 @@ body {
 }
 
 
-/* MOBILE SCREEN */
+/* ===== MOBILE RESPONSIVE ===== */
 
 @media (max-width: 600px) {
 
@@ -613,6 +742,16 @@ body {
         margin: 20px auto;
         padding: 25px 18px;
         border-radius: 25px;
+    }
+
+    .intro-content {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .intro-content .logo-frame {
+        width: 100px;
+        height: 100px;
     }
 
     .intro-small {
@@ -636,11 +775,6 @@ body {
         font-size: 25px;
     }
 
-    .logo-frame {
-        width: 100px;
-        height: 100px;
-    }
-
     .annual-theme {
         padding: 8px 15px;
         font-size: 14px;
@@ -650,133 +784,5 @@ body {
     .annual-theme span {
         font-size: 10px;
         letter-spacing: 1px;
-    }
-}
-
-
-
-
-/* ===== LAYOUT REPAIR ===== */
-
-/* INTRO SCREEN */
-#balloonScreen {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-}
-
-.intro-content {
-    position: relative;
-    z-index: 10;
-    width: 95%;
-    max-width: 900px;
-    margin: auto;
-    text-align: center;
-}
-
-/* Intro logo was becoming oversized */
-.intro-content .logo-frame {
-    width: 150px !important;
-    height: 150px !important;
-    margin: 0 auto 15px !important;
-    overflow: hidden;
-}
-
-.intro-content .logo-frame img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-}
-
-/* Keep balloons behind the content */
-#balloonContainer,
-#confettiContainer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-#balloonContainer {
-    z-index: 1;
-    opacity: 0.65;
-}
-
-#confettiContainer {
-    z-index: 2;
-}
-
-.intro-content {
-    z-index: 5;
-}
-
-/* MAIN WELCOME CARD */
-#welcomeCard {
-    display: none;
-    position: relative;
-    width: min(90%, 680px) !important;
-    max-width: 680px !important;
-    margin: 45px auto !important;
-    padding: 30px 35px !important;
-    text-align: center !important;
-    box-sizing: border-box;
-    border-radius: 32px;
-    background: linear-gradient(145deg, #fffaf5, #fff0f4);
-    box-shadow: 0 12px 35px rgba(100, 60, 70, 0.15);
-    overflow: hidden;
-}
-
-/* IMPORTANT: show as a vertical card, not a horizontal row */
-#welcomeCard.show {
-    display: block !important;
-}
-
-#welcomeCard > * {
-    float: none !important;
-    flex: none;
-    text-align: center;
-    max-width: 100%;
-}
-
-/* Main card logo */
-#welcomeCard .logo-frame {
-    width: 115px !important;
-    height: 115px !important;
-    margin: 0 auto 15px !important;
-    overflow: hidden;
-}
-
-#welcomeCard .logo-frame img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-}
-
-/* Keep message inside the card */
-#welcomeCard .message-box {
-    width: 100%;
-    max-width: 520px;
-    margin: 20px auto;
-    box-sizing: border-box;
-}
-
-/* Theme placement */
-#welcomeCard .annual-theme {
-    display: table !important;
-    margin: 14px auto !important;
-    max-width: 100%;
-}
-
-/* Responsive layout */
-@media (max-width: 600px) {
-    #welcomeCard {
-        width: 92% !important;
-        padding: 25px 18px !important;
-        margin: 25px auto !important;
-    }
-
-    .intro-content .logo-frame {
-        width: 115px !important;
-        height: 115px !important;
     }
 }
