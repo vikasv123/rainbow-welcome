@@ -652,3 +652,131 @@ body {
         letter-spacing: 1px;
     }
 }
+
+
+
+
+/* ===== LAYOUT REPAIR ===== */
+
+/* INTRO SCREEN */
+#balloonScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.intro-content {
+    position: relative;
+    z-index: 10;
+    width: 95%;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+/* Intro logo was becoming oversized */
+.intro-content .logo-frame {
+    width: 150px !important;
+    height: 150px !important;
+    margin: 0 auto 15px !important;
+    overflow: hidden;
+}
+
+.intro-content .logo-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Keep balloons behind the content */
+#balloonContainer,
+#confettiContainer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#balloonContainer {
+    z-index: 1;
+    opacity: 0.65;
+}
+
+#confettiContainer {
+    z-index: 2;
+}
+
+.intro-content {
+    z-index: 5;
+}
+
+/* MAIN WELCOME CARD */
+#welcomeCard {
+    display: none;
+    position: relative;
+    width: min(90%, 680px) !important;
+    max-width: 680px !important;
+    margin: 45px auto !important;
+    padding: 30px 35px !important;
+    text-align: center !important;
+    box-sizing: border-box;
+    border-radius: 32px;
+    background: linear-gradient(145deg, #fffaf5, #fff0f4);
+    box-shadow: 0 12px 35px rgba(100, 60, 70, 0.15);
+    overflow: hidden;
+}
+
+/* IMPORTANT: show as a vertical card, not a horizontal row */
+#welcomeCard.show {
+    display: block !important;
+}
+
+#welcomeCard > * {
+    float: none !important;
+    flex: none;
+    text-align: center;
+    max-width: 100%;
+}
+
+/* Main card logo */
+#welcomeCard .logo-frame {
+    width: 115px !important;
+    height: 115px !important;
+    margin: 0 auto 15px !important;
+    overflow: hidden;
+}
+
+#welcomeCard .logo-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+
+/* Keep message inside the card */
+#welcomeCard .message-box {
+    width: 100%;
+    max-width: 520px;
+    margin: 20px auto;
+    box-sizing: border-box;
+}
+
+/* Theme placement */
+#welcomeCard .annual-theme {
+    display: table !important;
+    margin: 14px auto !important;
+    max-width: 100%;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+    #welcomeCard {
+        width: 92% !important;
+        padding: 25px 18px !important;
+        margin: 25px auto !important;
+    }
+
+    .intro-content .logo-frame {
+        width: 115px !important;
+        height: 115px !important;
+    }
+}
