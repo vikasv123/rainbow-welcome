@@ -1,3 +1,4 @@
+
 const balloonContainer = document.getElementById("balloonContainer");
 const confettiContainer = document.getElementById("confettiContainer");
 const balloonScreen = document.getElementById("balloonScreen");
@@ -5,6 +6,7 @@ const welcomeCard = document.getElementById("welcomeCard");
 
 const celebrateBtn = document.getElementById("celebrateBtn");
 const thanksMessage = document.getElementById("thanksMessage");
+
 const celebrationEffectContainer =
     document.getElementById("celebrationEffectContainer");
 
@@ -49,7 +51,9 @@ function createBalloons() {
 
         const sizes = [25, 35, 45, 55, 65, 75, 85, 95];
 
-        const size = sizes[Math.floor(Math.random() * sizes.length)];
+        const size = sizes[
+            Math.floor(Math.random() * sizes.length)
+        ];
 
         balloon.style.width = size + "px";
         balloon.style.height = (size * 1.25) + "px";
@@ -62,15 +66,14 @@ function createBalloons() {
 
         const column = i % 15;
 
-        const leftPosition = (column * (100 / 15)) +
-                             (Math.random() * 4);
+        const leftPosition =
+            (column * (100 / 15)) + (Math.random() * 4);
 
         balloon.style.left = Math.min(leftPosition, 98) + "%";
 
         const duration = 6 + Math.random() * 6;
 
         balloon.style.animationDuration = duration + "s";
-
         balloon.style.animationDelay = (Math.random() * 4) + "s";
 
         balloonContainer.appendChild(balloon);
@@ -84,9 +87,9 @@ function createBalloons() {
 
 // CREATE CONFETTI
 
-function createConfetti(container) {
+function createConfetti(container, total = 160) {
 
-    for (let i = 0; i < 160; i++) {
+    for (let i = 0; i < total; i++) {
 
         const piece = document.createElement("div");
 
@@ -102,34 +105,33 @@ function createConfetti(container) {
         piece.style.width = (5 + Math.random() * 8) + "px";
         piece.style.height = (8 + Math.random() * 12) + "px";
 
-        piece.style.animationDuration =
-            (3 + Math.random() * 4) + "s";
+        const duration = 3 + Math.random() * 4;
 
-        piece.style.animationDelay =
-            Math.random() * 2 + "s";
+        piece.style.animationDuration = duration + "s";
+        piece.style.animationDelay = (Math.random() * 2) + "s";
 
         container.appendChild(piece);
 
         setTimeout(() => {
             piece.remove();
-        }, 8000);
+        }, 9000);
     }
 }
 
 
 // CREATE SPARKLES
 
-function createSparkles(container) {
+function createSparkles(container, total = 100) {
 
     const sparkleSymbols = ["✨", "✦", "⭐", "✧", "🌟"];
 
-    for (let i = 0; i < 100; i++) {
+    for (let i = 0; i < total; i++) {
 
         const sparkle = document.createElement("span");
 
         sparkle.classList.add("sparkle");
 
-        sparkle.innerHTML =
+        sparkle.textContent =
             sparkleSymbols[
                 Math.floor(Math.random() * sparkleSymbols.length)
             ];
@@ -139,17 +141,16 @@ function createSparkles(container) {
         sparkle.style.fontSize =
             (12 + Math.random() * 20) + "px";
 
-        sparkle.style.animationDuration =
-            (3 + Math.random() * 4) + "s";
+        const duration = 3 + Math.random() * 4;
 
-        sparkle.style.animationDelay =
-            Math.random() * 3 + "s";
+        sparkle.style.animationDuration = duration + "s";
+        sparkle.style.animationDelay = (Math.random() * 3) + "s";
 
         container.appendChild(sparkle);
 
         setTimeout(() => {
             sparkle.remove();
-        }, 8000);
+        }, 9000);
     }
 }
 
@@ -158,16 +159,13 @@ function createSparkles(container) {
 
 function startCelebration() {
 
-    // Balloons + Confetti + Sparkles on page load
-
     createBalloons();
 
-    createConfetti(confettiContainer);
+    createConfetti(confettiContainer, 160);
 
-    createSparkles(confettiContainer);
+    createSparkles(confettiContainer, 100);
 
-
-    // Show welcome card after balloon celebration
+    // Open main welcome card after 11 seconds
 
     setTimeout(() => {
 
@@ -187,29 +185,35 @@ celebrateBtn.addEventListener("click", function () {
 
     thanksMessage.style.display = "block";
 
+    // Only confetti and sparkles
+    // No floating hearts
 
-    // Only Confetti + Sparkles after clicking Celebrate
+    createConfetti(celebrationEffectContainer, 160);
 
-    createConfetti(celebrationEffectContainer);
+    createSparkles(celebrationEffectContainer, 100);
 
-    createSparkles(celebrationEffectContainer);
-
-    // Repeat the celebration effects
+    // Repeat celebration
 
     setTimeout(() => {
-        createConfetti(celebrationEffectContainer);
-        createSparkles(celebrationEffectContainer);
+
+        createConfetti(celebrationEffectContainer, 120);
+
+        createSparkles(celebrationEffectContainer, 70);
+
     }, 1200);
 
     setTimeout(() => {
-        createConfetti(celebrationEffectContainer);
-        createSparkles(celebrationEffectContainer);
+
+        createConfetti(celebrationEffectContainer, 120);
+
+        createSparkles(celebrationEffectContainer, 70);
+
     }, 2400);
 
 });
 
 
-// START WHEN PAGE LOADS
+// PAGE LOAD
 
 window.addEventListener("load", function () {
 
