@@ -237,36 +237,31 @@ function createHearts() {
 
 // CELEBRATE BUTTON
 
-celebrateBtn.addEventListener("click", function () {
 
-    // Hide button
+celebrateBtn.addEventListener("click", function () {
 
     celebrateBtn.style.display = "none";
 
-    // Show thank you message
-
     thanksMessage.style.display = "block";
 
+    // Confetti burst
+    createConfetti(cardConfettiContainer, 250);
 
-    // Flying hearts
+    // Sparkling golden stars
+    createSparkles(cardSparkleContainer, 65);
 
-    createHearts();
+    // Second confetti shower
+    setTimeout(() => {
+        createConfetti(cardConfettiContainer, 150);
+    }, 1200);
 
-    setTimeout(createHearts, 1000);
-
-    setTimeout(createHearts, 2000);
-
-
-    // Confetti celebration on welcome card
-
-    createConfetti(cardConfettiContainer, 180);
-
-
-    // Extra sparkle celebration
-
-    createSparkles(cardSparkleContainer, 45);
+    // Third celebration shower
+    setTimeout(() => {
+        createConfetti(cardConfettiContainer, 150);
+    }, 2500);
 
 });
+
 
 
 // START WHEN PAGE LOADS
