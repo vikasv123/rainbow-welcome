@@ -9,8 +9,6 @@ const welcomeCard = document.getElementById("welcomeCard");
 const celebrateBtn = document.getElementById("celebrateBtn");
 const thanksMessage = document.getElementById("thanksMessage");
 
-const heartContainer = document.getElementById("heartContainer");
-
 const cardSparkleContainer =
     document.getElementById("cardSparkleContainer");
 
@@ -41,13 +39,11 @@ const balloonColors = [
 function createBalloons() {
 
     const totalBalloons = 150;
-
     const sizes = [25, 35, 45, 55, 65, 75, 85, 95];
 
     for (let i = 0; i < totalBalloons; i++) {
 
         const balloon = document.createElement("div");
-
         balloon.classList.add("balloon");
 
         const size = sizes[
@@ -89,6 +85,8 @@ function createBalloons() {
 // CREATE CONFETTI
 
 function createConfetti(target = confettiContainer, total = 160) {
+
+    if (!target) return;
 
     const colors = [
         "#ff4f81",
@@ -135,7 +133,9 @@ function createConfetti(target = confettiContainer, total = 160) {
 
 function createSparkles(target, total = 45) {
 
-    // Clear old sparkles to prevent unlimited buildup
+    if (!target) return;
+
+    // Remove previous sparkles
     target.innerHTML = "";
 
     const symbols = ["✦", "✧", "✨", "⋆", "❋"];
@@ -167,18 +167,16 @@ function createSparkles(target, total = 45) {
 }
 
 
-// START CELEBRATION
+// START INTRO CELEBRATION
 
 function startCelebration() {
 
     // First screen effects
-
     createBalloons();
 
     createConfetti(confettiContainer, 160);
 
     createSparkles(sparkleContainer, 65);
-
 
     // Show welcome card after 11 seconds
 
@@ -189,65 +187,26 @@ function startCelebration() {
         welcomeCard.classList.add("show");
 
         // Welcome card sparkles
-
         createSparkles(cardSparkleContainer, 35);
 
     }, 11000);
 }
 
 
-// CREATE FLYING HEARTS
-
-function createHearts() {
-
-    const hearts = [
-        "❤️",
-        "💖",
-        "💕",
-        "💗",
-        "💝",
-        "💓"
-    ];
-
-    for (let i = 0; i < 35; i++) {
-
-        const heart = document.createElement("span");
-
-        heart.classList.add("floating-heart");
-
-        heart.innerHTML =
-            hearts[Math.floor(Math.random() * hearts.length)];
-
-        heart.style.left = Math.random() * 100 + "%";
-
-        heart.style.animationDelay =
-            Math.random() * 1.5 + "s";
-
-        heart.style.fontSize =
-            (20 + Math.random() * 25) + "px";
-
-        heartContainer.appendChild(heart);
-
-        setTimeout(() => {
-            heart.remove();
-        }, 5000);
-    }
-}
-
-
 // CELEBRATE BUTTON
-
 
 celebrateBtn.addEventListener("click", function () {
 
+    // Hide button
     celebrateBtn.style.display = "none";
 
+    // Show thank you message
     thanksMessage.style.display = "block";
 
-    // Confetti burst
+    // First confetti burst
     createConfetti(cardConfettiContainer, 250);
 
-    // Sparkling golden stars
+    // Golden sparkles
     createSparkles(cardSparkleContainer, 65);
 
     // Second confetti shower
@@ -255,13 +214,12 @@ celebrateBtn.addEventListener("click", function () {
         createConfetti(cardConfettiContainer, 150);
     }, 1200);
 
-    // Third celebration shower
+    // Third confetti shower
     setTimeout(() => {
         createConfetti(cardConfettiContainer, 150);
     }, 2500);
 
 });
-
 
 
 // START WHEN PAGE LOADS
