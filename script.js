@@ -1,12 +1,24 @@
 
 const balloonContainer = document.getElementById("balloonContainer");
 const confettiContainer = document.getElementById("confettiContainer");
+const sparkleContainer = document.getElementById("sparkleContainer");
+
 const balloonScreen = document.getElementById("balloonScreen");
 const welcomeCard = document.getElementById("welcomeCard");
 
 const celebrateBtn = document.getElementById("celebrateBtn");
 const thanksMessage = document.getElementById("thanksMessage");
+
 const heartContainer = document.getElementById("heartContainer");
+
+const cardSparkleContainer =
+    document.getElementById("cardSparkleContainer");
+
+const cardConfettiContainer =
+    document.getElementById("cardConfettiContainer");
+
+
+// BALLOON COLOURS
 
 const balloonColors = [
     "#ff4f81",
@@ -30,45 +42,43 @@ function createBalloons() {
 
     const totalBalloons = 150;
 
+    const sizes = [25, 35, 45, 55, 65, 75, 85, 95];
+
     for (let i = 0; i < totalBalloons; i++) {
 
         const balloon = document.createElement("div");
 
         balloon.classList.add("balloon");
 
-        // Different balloon sizes
-        const sizes = [25, 35, 45, 55, 65, 75, 85, 95];
-
-        const size = sizes[Math.floor(Math.random() * sizes.length)];
+        const size = sizes[
+            Math.floor(Math.random() * sizes.length)
+        ];
 
         balloon.style.width = size + "px";
         balloon.style.height = (size * 1.25) + "px";
 
-        // Different colours
         const color = balloonColors[
             Math.floor(Math.random() * balloonColors.length)
         ];
 
         balloon.style.background = color;
 
-        // Spread balloons across full screen width
         const column = i % 15;
-        const leftPosition = (column * (100 / 15)) +
-                             (Math.random() * 4);
+
+        const leftPosition =
+            (column * (100 / 15)) + (Math.random() * 4);
 
         balloon.style.left = Math.min(leftPosition, 98) + "%";
 
-        // Different flying speeds
         const duration = 6 + Math.random() * 6;
 
         balloon.style.animationDuration = duration + "s";
 
-        // Stagger the launch
-        balloon.style.animationDelay = (Math.random() * 4) + "s";
+        balloon.style.animationDelay =
+            (Math.random() * 4) + "s";
 
         balloonContainer.appendChild(balloon);
 
-        // Remove after animation
         setTimeout(() => {
             balloon.remove();
         }, (duration + 5) * 1000);
@@ -78,22 +88,24 @@ function createBalloons() {
 
 // CREATE CONFETTI
 
-function createConfetti() {
+function createConfetti(target = confettiContainer, total = 160) {
 
-    for (let i = 0; i < 160; i++) {
+    const colors = [
+        "#ff4f81",
+        "#ffcc4d",
+        "#55cf83",
+        "#42bde8",
+        "#a17cf4",
+        "#ff914d",
+        "#ffffff",
+        "#e7b94c"
+    ];
+
+    for (let i = 0; i < total; i++) {
 
         const piece = document.createElement("div");
 
         piece.classList.add("confetti");
-
-        const colors = [
-            "#ff4f81",
-            "#ffcc4d",
-            "#55cf83",
-            "#42bde8",
-            "#a17cf4",
-            "#ff914d"
-        ];
 
         piece.style.left = Math.random() * 100 + "%";
 
@@ -101,15 +113,16 @@ function createConfetti() {
             colors[Math.floor(Math.random() * colors.length)];
 
         piece.style.width = (5 + Math.random() * 8) + "px";
+
         piece.style.height = (8 + Math.random() * 12) + "px";
 
         piece.style.animationDuration =
             (3 + Math.random() * 4) + "s";
 
         piece.style.animationDelay =
-            Math.random() * 2 + "s";
+            Math.random() * 1.5 + "s";
 
-        confettiContainer.appendChild(piece);
+        target.appendChild(piece);
 
         setTimeout(() => {
             piece.remove();
@@ -118,28 +131,83 @@ function createConfetti() {
 }
 
 
+// CREATE SPARKLES
+
+function createSparkles(target, total = 45) {
+
+    // Clear old sparkles to prevent unlimited buildup
+    target.innerHTML = "";
+
+    const symbols = ["✦", "✧", "✨", "⋆", "❋"];
+
+    for (let i = 0; i < total; i++) {
+
+        const sparkle = document.createElement("span");
+
+        sparkle.classList.add("sparkle");
+
+        sparkle.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        sparkle.style.left = Math.random() * 100 + "%";
+
+        sparkle.style.top = Math.random() * 100 + "%";
+
+        sparkle.style.fontSize =
+            (12 + Math.random() * 20) + "px";
+
+        sparkle.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        sparkle.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        target.appendChild(sparkle);
+    }
+}
+
+
 // START CELEBRATION
 
 function startCelebration() {
 
-    createBalloons();
-    createConfetti();
+    // First screen effects
 
-    // Show the welcome card after balloon celebration
+    createBalloons();
+
+    createConfetti(confettiContainer, 160);
+
+    createSparkles(sparkleContainer, 65);
+
+
+    // Show welcome card after 11 seconds
+
     setTimeout(() => {
 
         balloonScreen.classList.add("hide");
+
         welcomeCard.classList.add("show");
+
+        // Welcome card sparkles
+
+        createSparkles(cardSparkleContainer, 35);
 
     }, 11000);
 }
 
 
-// HEART ANIMATION
+// CREATE FLYING HEARTS
 
 function createHearts() {
 
-    const hearts = ["❤️", "💖", "💕", "💗", "💝", "💓"];
+    const hearts = [
+        "❤️",
+        "💖",
+        "💕",
+        "💗",
+        "💝",
+        "💓"
+    ];
 
     for (let i = 0; i < 35; i++) {
 
@@ -162,7 +230,7 @@ function createHearts() {
 
         setTimeout(() => {
             heart.remove();
-        }, 4500);
+        }, 5000);
     }
 }
 
@@ -171,15 +239,32 @@ function createHearts() {
 
 celebrateBtn.addEventListener("click", function () {
 
+    // Hide button
+
     celebrateBtn.style.display = "none";
+
+    // Show thank you message
 
     thanksMessage.style.display = "block";
 
+
+    // Flying hearts
+
     createHearts();
 
-    // Repeat hearts for a lovely celebration
     setTimeout(createHearts, 1000);
+
     setTimeout(createHearts, 2000);
+
+
+    // Confetti celebration on welcome card
+
+    createConfetti(cardConfettiContainer, 180);
+
+
+    // Extra sparkle celebration
+
+    createSparkles(cardSparkleContainer, 45);
 
 });
 
